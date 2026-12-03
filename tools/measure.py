@@ -28,6 +28,7 @@ APPS = {
     "uikit": ("uikit", RUNS / "uikit/build/Build/Products/Release-iphoneos/Everbloom.app"),
     "swiftui": ("swiftui", RUNS / "swiftui/build/Build/Products/Release-iphoneos/Everbloom.app"),
     "nativephp": ("nativephp", RUNS / "nativephp/nativephp/ios/build/Build/Products/Release-iphoneos/NativePHP.app"),
+    "nitro-ui": ("nitroui", RUNS / "nitro-ui/build/ios-device/Build/Products/Release-iphoneos/NitroUI.app"),
 }
 
 

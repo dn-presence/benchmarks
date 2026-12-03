@@ -1,0 +1,25 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/itome/Projects/github.com/whiskerrs/benchmarks/tools/runner/build/device/Build/Products/measure.xctestrun -destination id=<device-udid> "-only-testing:ShopBenchUITests/JourneyTests/testJourney" -resultBundlePath results/2026-12-03/round-1/nitro-ui/activity-2/runner.xcresult
+
+Writing result bundle at path:
+	/Users/itome/Projects/github.com/whiskerrs/benchmarks/results/2026-12-03/round-1/nitro-ui/activity-2/runner.xcresult
+
+2026-12-03 12:11:01.786072+0900 ShopBenchUITests-Runner[3221:575226] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-03 12:11:02.185.
+Test Suite 'ShopBenchUITests.xctest' started at 2026-12-03 12:11:02.186.
+Test Suite 'JourneyTests' started at 2026-12-03 12:11:02.186.
+Test Case '-[ShopBenchUITests.JourneyTests testJourney]' started.
+    t =     0.00s Start Test at 2026-12-03 12:11:02.187
+    t =     0.01s Set Up
+2026-12-03 12:11:02.201267+0900 ShopBenchUITests-Runner[3221:575226] [phase] SHOPBENCH_RUNNER thermal 0
+2026-12-03 12:11:02.201838+0900 ShopBenchUITests-Runner[3221:575226] [phase] SHOPBENCH_RUNNER begin launch
+    t =     0.02s Open dev.whiskerrs.shopbench.nitroui
+    t =     0.15s     Launch dev.whiskerrs.shopbench.nitroui
+    t =     0.15s         Terminate dev.whiskerrs.shopbench.nitroui:3210
+    t =     1.43s         Setting up automation session
+    t =     1.47s         Wait for dev.whiskerrs.shopbench.nitroui to idle
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS, arch:arm64e, id:<device-udid>, name:<device-name> }
+{ platform:iOS, arch:arm64, id:<device-udid>, name:<device-name> }
+** BUILD INTERRUPTED **

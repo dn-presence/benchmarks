@@ -1,0 +1,45 @@
+11:45:25 round 1: nitro-ui
+{"app": "/Users/itome/shopbench-runs/nitro-ui/build/ios-device/Build/Products/Release-iphoneos/NitroUI.app", "app_bytes": 21981729}
+prepared dev.whiskerrs.shopbench.nitroui
+11:45:53 nitro-ui: settling 180 s
+11:48:53 nitro-ui: launch × 10
+launch 0/10: launch-warmup.trace
+launch 1/10: launch-1.trace
+launch 2/10: launch-2.trace
+launch 3/10: launch-3.trace
+launch 4/10: launch-4.trace
+launch 5/10: launch-5.trace
+launch 6/10: launch-6.trace
+launch 7/10: launch-7.trace
+launch 8/10: launch-8.trace
+launch 9/10: launch-9.trace
+launch 10/10: launch-10.trace
+11:56:10 nitro-ui: journey activity × 3
+journey activity activity-1: 204 requests, 5465331 bytes
+journey activity 2: attempt 1 failed, retrying: results/2026-12-03/round-1/nitro-ui/activity-2/journey.trace: xctrace stopped recording during the journey
+journey activity activity-2: 204 requests, 5465331 bytes
+journey activity activity-3: 204 requests, 5465331 bytes
+12:38:11 nitro-ui: extracting
+12:43:18 nitro-ui: done
+12:43:18 round 2: nitro-ui
+{"app": "/Users/itome/shopbench-runs/nitro-ui/build/ios-device/Build/Products/Release-iphoneos/NitroUI.app", "app_bytes": 21981729}
+prepared dev.whiskerrs.shopbench.nitroui
+12:43:39 nitro-ui: settling 180 s
+12:46:39 nitro-ui: launch × 10
+launch 0/10: launch-warmup.trace
+launch 1/10: launch-1.trace
+launch 2/10: launch-2.trace
+launch 3/10: launch-3.trace
+launch 4/10: launch-4.trace
+launch 5/10: launch-5.trace
+launch 6/10: launch-6.trace
+launch 7/10: launch-7.trace
+launch 8/10: launch-8.trace
+launch 9/10: launch-9.trace
+launch 10/10: launch-10.trace
+12:52:44 nitro-ui: journey activity × 3
+journey activity activity-1: 204 requests, 5465331 bytes
+journey activity activity-2: 204 requests, 5465331 bytes
+journey activity activity-3: 204 requests, 5465331 bytes
+13:28:44 nitro-ui: extracting
+13:35:57 nitro-ui: done
