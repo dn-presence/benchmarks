@@ -1,0 +1,6 @@
+{
+  "name": "Everbloom",
+  "modules": [
+    "Modules/*"
+  ]
+}

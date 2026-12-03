@@ -1,0 +1,10 @@
+13:35:59 round 1: nitro-ui
+{"app": "/Users/itome/shopbench-runs/nitro-ui/build/ios-device/Build/Products/Release-iphoneos/NitroUI.app", "app_bytes": 21981729}
+prepared dev.whiskerrs.shopbench.nitroui
+13:36:20 nitro-ui: settling 180 s
+13:39:20 nitro-ui: journey hitches × 3
+journey hitches hitches-1: 97 requests, 3746848 bytes
+journey hitches hitches-2: 97 requests, 3746848 bytes
+journey hitches hitches-3: 97 requests, 3746848 bytes
+13:54:31 nitro-ui: extracting
+13:56:35 nitro-ui: done

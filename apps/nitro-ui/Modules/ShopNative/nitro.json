@@ -1,0 +1,22 @@
+{
+  "environment": "bare",
+  "cxxNamespace": [
+    "app",
+    "shopnative"
+  ],
+  "apple": {
+    "moduleName": "ShopNative"
+  },
+  "android": {
+    "namespace": [
+      "app",
+      "shopnative"
+    ],
+    "cxxLibName": "ShopNative"
+  },
+  "ignorePaths": [
+    "**/node_modules",
+    "**/.build",
+    "**/.swiftpm"
+  ]
+}

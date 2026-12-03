@@ -93,7 +93,10 @@ def app_pid(log, start, live=None):
         pid, t, mem = pid_of(r["process"]), num(r["start"]), num(r["memory-physical-footprint"]) or 0
         first[pid] = min(first.get(pid, t), t)
         peak[pid] = max(peak.get(pid, 0), mem)
+    # A recording that starts under 2 s before the launch makes every running process look fresh, so drop those in its first sample.
+    began = min(first.values())
     fresh = [p for p in peak if first[p] >= start - 2e9]
+    fresh = [p for p in fresh if first[p] > began] or fresh
     if not fresh:
         raise SystemExit("no process started with the journey")
     return max(fresh, key=peak.get)
