@@ -1,0 +1,171 @@
+diff -ru a/src/App.tsx b/src/App.tsx
+--- a/src/App.tsx	2026-12-03 11:14:11
++++ b/src/App.tsx	2026-12-03 11:14:11
+@@ -1,5 +1,5 @@
+ import { createStackNavigator, NavigationContainer } from 'nitro-ui-navigation'
+-import { createTabNavigator, type HomeRoutes, type RootRoutes, type TabRoutes } from './navigation'
++import { createTabNavigator, type HomeRoutes, type SearchRoutes, type TabRoutes } from './navigation'
+ import { HomeScreen } from './screens/HomeScreen'
+ import { CollectionScreen } from './screens/CollectionScreen'
+ import { ProductScreen } from './screens/ProductScreen'
+@@ -9,8 +9,8 @@
+ import searchIcon from './assets/icons/search.svg'
+ import cartIcon from './assets/icons/cart.svg'
+ 
+-const RootStack = createStackNavigator<RootRoutes>()
+ const HomeStack = createStackNavigator<HomeRoutes>()
++const SearchStack = createStackNavigator<SearchRoutes>()
+ const Tabs = createTabNavigator<TabRoutes>()
+ 
+ const hiddenHeader = { headerShown: false }
+@@ -20,35 +20,36 @@
+     <HomeStack.Navigator initialRouteName="Home" screenOptions={hiddenHeader}>
+       <HomeStack.Screen name="Home" component={HomeScreen} />
+       <HomeStack.Screen name="Collection" component={CollectionScreen} />
++      <HomeStack.Screen name="Product" component={ProductScreen} />
+     </HomeStack.Navigator>
+   )
+ }
+ 
+-function TabsScreen() {
++function SearchTab() {
+   return (
+-    <Tabs.Navigator initialRouteName="HomeTab">
+-      <Tabs.Screen name="HomeTab" component={HomeTab} options={{ title: 'Home', icon: homeIcon, testId: 'tab-home' }} />
+-      <Tabs.Screen
+-        name="SearchTab"
+-        component={SearchScreen}
+-        options={{ title: 'Search', icon: searchIcon, testId: 'tab-search' }}
+-      />
+-      <Tabs.Screen
+-        name="CartTab"
+-        component={CartScreen}
+-        options={{ title: 'Cart', icon: cartIcon, testId: 'tab-cart', showsCartBadge: true }}
+-      />
+-    </Tabs.Navigator>
++    <SearchStack.Navigator initialRouteName="Search" screenOptions={hiddenHeader}>
++      <SearchStack.Screen name="Search" component={SearchScreen} />
++      <SearchStack.Screen name="Product" component={ProductScreen} />
++    </SearchStack.Navigator>
+   )
+ }
+ 
+ export function App() {
+   return (
+     <NavigationContainer>
+-      <RootStack.Navigator initialRouteName="Tabs" screenOptions={hiddenHeader}>
+-        <RootStack.Screen name="Tabs" component={TabsScreen} />
+-        <RootStack.Screen name="Product" component={ProductScreen} />
+-      </RootStack.Navigator>
++      <Tabs.Navigator initialRouteName="HomeTab">
++        <Tabs.Screen name="HomeTab" component={HomeTab} options={{ title: 'Home', icon: homeIcon, testId: 'tab-home' }} />
++        <Tabs.Screen
++          name="SearchTab"
++          component={SearchTab}
++          options={{ title: 'Search', icon: searchIcon, testId: 'tab-search' }}
++        />
++        <Tabs.Screen
++          name="CartTab"
++          component={CartScreen}
++          options={{ title: 'Cart', icon: cartIcon, testId: 'tab-cart', showsCartBadge: true }}
++        />
++      </Tabs.Navigator>
+     </NavigationContainer>
+   )
+ }
+diff -ru a/src/navigation.tsx b/src/navigation.tsx
+--- a/src/navigation.tsx	2026-12-03 11:14:11
++++ b/src/navigation.tsx	2026-12-03 11:14:11
+@@ -30,19 +30,20 @@
+ export type HomeRoutes = {
+   Home: undefined
+   Collection: { handle: string; title: string }
++  Product: { handle: string }
+ }
+ 
++export type SearchRoutes = {
++  Search: undefined
++  Product: { handle: string }
++}
++
+ export type TabRoutes = {
+   HomeTab: NavigatorScreenParams<HomeRoutes> | undefined
+-  SearchTab: undefined
++  SearchTab: NavigatorScreenParams<SearchRoutes> | undefined
+   CartTab: undefined
+ }
+ 
+-export type RootRoutes = {
+-  Tabs: NavigatorScreenParams<TabRoutes> | undefined
+-  Product: { handle: string }
+-}
+-
+ // ---------------------------------------------------------------------------
+ // Custom bottom tab navigator with a React-drawn tab bar.
+ // Every visited tab stays mounted, so each tab keeps its own stack.
+@@ -145,6 +146,10 @@
+     setLoaded([...loaded, focused.key])
+   }
+ 
++  const nested = focused?.state
++  const top = nested?.routes[nested.index ?? nested.routes.length - 1]
++  const tabBarHidden = top?.name === 'Product'
++
+   const panes = state.routes.map((route, index) => {
+     const descriptor = descriptors[route.key]
+     if (descriptor === undefined || !loaded.includes(route.key)) return null
+@@ -169,13 +174,15 @@
+   return render(
+     <View layout={{ flex: 1 }} style={{ background: colors.background }}>
+       <View layout={{ flex: 1 }}>{panes}</View>
+-      <View layout={{ height: 1 }} style={{ background: colors.border }} />
+-      <View
+-        layout={{ flexDirection: 'row', paddingBottom: insets.bottom, paddingLeft: insets.left, paddingRight: insets.right }}
+-        style={{ background: colors.background }}
+-      >
+-        {buttons}
+-      </View>
++      {tabBarHidden ? null : <View layout={{ height: 1 }} style={{ background: colors.border }} />}
++      {tabBarHidden ? null : (
++        <View
++          layout={{ flexDirection: 'row', paddingBottom: insets.bottom, paddingLeft: insets.left, paddingRight: insets.right }}
++          style={{ background: colors.background }}
++        >
++          {buttons}
++        </View>
++      )}
+     </View>,
+   )
+ }
+@@ -197,7 +204,7 @@
+ 
+ type AnyNavigation = { dispatch: (action: ReturnType<typeof StackActions.push>) => void }
+ 
+-/** Pushes a Product screen onto the root stack (the action bubbles up from nested navigators). */
++/** Pushes a Product screen onto the current tab's stack. */
+ export function openProduct(navigation: AnyNavigation, handle: string) {
+   Keyboard.dismiss({ animated: false }).catch(() => undefined)
+   navigation.dispatch(StackActions.push('Product', { handle }))
+diff -ru a/src/screens/ProductScreen.tsx b/src/screens/ProductScreen.tsx
+--- a/src/screens/ProductScreen.tsx	2026-12-03 11:14:11
++++ b/src/screens/ProductScreen.tsx	2026-12-03 11:14:11
+@@ -28,8 +28,7 @@
+ 
+ type Navigation = {
+   goBack: () => void
+-  popToTop: () => void
+-  navigate: (name: 'Tabs', params: { screen: 'CartTab' }) => void
++  navigate: (name: 'CartTab') => void
+   dispatch: Parameters<typeof openProduct>[0]['dispatch']
+ }
+ 
+@@ -256,8 +255,7 @@
+   const goBack = useCallback(() => navigation.goBack(), [navigation])
+   const openRecommendation = useCallback((product: ProductCardData) => openProduct(navigation, product.handle), [navigation])
+   const onAdded = useCallback(() => {
+-    navigation.popToTop()
+-    navigation.navigate('Tabs', { screen: 'CartTab' })
++    navigation.navigate('CartTab')
+   }, [navigation])
+ 
+   if (state.status !== 'ready') {
